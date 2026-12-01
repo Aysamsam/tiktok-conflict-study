@@ -1,0 +1,18 @@
+# Python dependencies for the TikTok Conflict Study collector.
+# Install with:   pip install -r requirements.txt
+#
+# Pinned with ">=" (minimum) rather than "==" so the project keeps working on
+# the university server. For byte-for-byte reproducibility, freeze exact
+# versions with:  pip freeze > requirements.lock
+
+requests>=2.31.0        # HTTP client: TikTok API calls and .mp4 downloads
+python-dotenv>=1.0.0    # loads secrets from .env into environment variables
+urllib3>=2.0.0           # retry/backoff support used by requests
+
+# Required, not optional: enforces the English-only inclusion criterion
+# locally, since the Research API has no server-side language filter.
+# See src/language.py.
+langdetect>=1.0.9
+
+# Optional - only needed when SERVER_TRANSFER_MODE=sftp in .env.
+# paramiko>=3.4.0
